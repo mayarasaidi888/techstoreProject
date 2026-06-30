@@ -13,6 +13,7 @@ use ApiPlatform\Metadata\ApiResource;
 #[ApiResource]
 #[ORM\Entity(repositoryClass: ProduitRepository::class)]
 class Produit
+
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -52,7 +53,9 @@ class Produit
     public function __construct()
     {
         $this->ligneCommandes = new ArrayCollection();
-    }
+            $this->dateCreation = new \DateTime(); // ⭐ ICI
+
+        }
 
     public function getId(): ?int
     {

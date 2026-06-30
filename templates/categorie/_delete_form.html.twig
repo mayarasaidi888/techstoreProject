@@ -1,0 +1,12 @@
+<form method="post"
+      action="{{ path('app_categorie_delete', {'id': categorie.id}) }}"
+      class="d-inline delete-form">
+
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+
+    <button type="submit"
+            class="btn bg-faded-danger btn-icon me-2"
+            title="Supprimer">
+        <i class="ci-trash text-danger"></i>
+    </button>
+</form>

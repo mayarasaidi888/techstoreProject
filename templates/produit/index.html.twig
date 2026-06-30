@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes produits{% endblock %}
+
+{% block body %}
+   <div class="container mb-5 pb-3">
+        <div class="bg-light shadow-lg rounded-3 overflow-hidden">
+          <div class="row">
+       {{ include('partials/_admin_sidebar.html.twig') }}
+   
+<section class="col-lg-8 pt-lg-4 pb-4 mb-3">
+    <div class="pt-2 px-4 ps-lg-0 pe-xl-5">
+
+        <!-- Titre -->
+        <div class="d-sm-flex flex-wrap justify-content-between align-items-center border-bottom">
+
+            <h2 class="h3 py-2 me-2 text-center text-sm-start">
+                Vos produits
+                <span class="badge bg-faded-accent fs-sm text-body align-middle ms-2">
+                    {{ produits|length }}
+                </span>
+            </h2>
+
+            <div class="py-2">
+                <a href="{{ path('app_produit_new') }}" class="btn btn-primary">
+                    <i class="ci-plus me-2"></i>
+                    Ajouter un produit
+                </a>
+            </div>
+
+        </div>
+
+        {% for produit in produits %}
+
+            <div class="d-block d-sm-flex align-items-center py-4 border-bottom">
+
+                <a
+                    class="d-block mb-3 mb-sm-0 me-sm-4 ms-sm-0 mx-auto"
+                    href="{{ path('app_produit_show', {'id': produit.id}) }}"
+                    style="width:12.5rem;">
+
+                    {% if produit.imageName %}
+                        <img
+                            class="rounded-3"
+                            src="{{ asset('uploads/produits/' ~ produit.imageName) }}"
+                            alt="{{ produit.nom }}">
+                    {% else %}
+                        <img
+                            class="rounded-3"
+                            src="{{ asset('img/no-image.png') }}"
+                            alt="Aucune image">
+                    {% endif %}
+
+                </a>
+
+                <div class="text-center text-sm-start">
+
+                    <h3 class="h6 product-title mb-2">
+
+                        <a href="{{ path('app_produit_show', {'id': produit.id}) }}">
+                            {{ produit.nom }}
+                        </a>
+
+                    </h3>
+
+                    <div class="d-inline-block text-accent">
+                        {{ produit.prix }} DT
+                    </div>
+
+                    <div class="d-inline-block text-muted fs-ms border-start ms-2 ps-2">
+                        Stock :
+                        <span class="fw-medium">
+                            {{ produit.stock }}
+                        </span>
+                    </div>
+
+                    <div class="d-inline-block text-muted fs-ms border-start ms-2 ps-2">
+                        Catégorie :
+                        <span class="fw-medium">
+                            {{ produit.categorie.nom }}
+                        </span>
+                    </div>
+
+                    <div class="d-inline-block text-muted fs-ms border-start ms-2 ps-2">
+
+                        {% if produit.disponible %}
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                Indisponible
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="d-flex justify-content-center justify-content-sm-start pt-3">
+
+                        <a
+                            href="{{ path('app_produit_show', {'id': produit.id}) }}"
+                            class="btn bg-faded-accent btn-icon me-2"
+                            title="Voir">
+
+                            <i class="ci-eye text-accent"></i>
+
+                        </a>
+
+                        <a
+                            href="{{ path('app_produit_edit', {'id': produit.id}) }}"
+                            class="btn bg-faded-info btn-icon me-2"
+                            title="Modifier">
+
+                            <i class="ci-edit text-info"></i>
+
+                        </a>
+
+                          {{ include('produit/_delete_form.html.twig', {'button_label': 'Update'}) }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <h5>Aucun produit trouvé</h5>
+
+                <a href="{{ path('app_produit_new') }}" class="btn btn-primary mt-3">
+                    Ajouter votre premier produit
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+</div>
+</div>
+</div>
+{% endblock %}

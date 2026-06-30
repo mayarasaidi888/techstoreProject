@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Categorie{% endblock %}
+
+{% block body %}
+            <div class="container mb-5 pb-3">
+        <div class="bg-light shadow-lg rounded-3 overflow-hidden">
+          <div class="row">
+       {{ include('partials/_admin_sidebar.html.twig') }}
+    {{ include('categorie/_form.html.twig') }}
+    </div>
+    </div>
+    </div>
+
+{% endblock %}
