@@ -3,5 +3,180 @@
 {% block title %}Hello HomeController!{% endblock %}
 
 {% block body %}
+  
+
+            {{ include('partials/_heroSection.html.twig') }}
+      <!-- Products grid (Trending products)-->
+      <section class="container pt-5">
+        <!-- Heading-->
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4"
+        >
+          <h2 class="h3 mb-0 pt-3 me-2">Trending products</h2>
+          <div class="pt-3">
+            <a class="btn btn-outline-accent btn-sm" href="shop-grid-ls.html"
+              >More products<i class="ci-arrow-right ms-1 me-n1"></i
+            ></a>
+          </div>
+        </div>
+        <!-- Grid-->
+        <div class="row pt-2 mx-n2">
+        {% for produit in produits %}
+                    {{ include('partials/_product_card.html.twig') }}
+        {% endfor %}
+
+        </div>
+      </section>
+      <!-- Promo banner-->
+      <section class="container mt-4 mb-grid-gutter">
+        <div class="bg-faded-info rounded-3 py-4">
+          <div class="row align-items-center">
+            <div class="col-md-5">
+              <div class="px-4 pe-sm-0 ps-sm-5">
+                <span class="badge bg-danger">Limited Offer</span>
+                <h3 class="mt-4 mb-1 text-body fw-light">All new</h3>
+                <h2 class="mb-1">Last Gen iPad Pro</h2>
+                <p class="h5 text-body fw-light">
+                  at discounted price. Hurry up!
+                </p>
+                <div
+                  class="countdown py-2 h4"
+                  data-countdown="07/01/2023 07:00:00 PM"
+                >
+                  <div class="countdown-days">
+                    <span class="countdown-value"></span
+                    ><span class="countdown-label text-muted">d</span>
+                  </div>
+                  <div class="countdown-hours">
+                    <span class="countdown-value"></span
+                    ><span class="countdown-label text-muted">h</span>
+                  </div>
+                  <div class="countdown-minutes">
+                    <span class="countdown-value"></span
+                    ><span class="countdown-label text-muted">m</span>
+                  </div>
+                  <div class="countdown-seconds">
+                    <span class="countdown-value"></span
+                    ><span class="countdown-label text-muted">s</span>
+                  </div>
+                </div>
+                <a class="btn btn-accent" href="#"
+                  >View offers<i class="ci-arrow-right fs-ms ms-1"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <img src="img/home/banners/offer.jpg" alt="iPad Pro Offer" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Brands carousel-->
+      <section class="container mb-5">
+        <div class="tns-carousel border-end">
+          <div
+            class="tns-carousel-inner"
+            data-carousel-options='{ "nav": false, "controls": false, "autoplay": true, "autoplayTimeout": 4000, "loop": true, "responsive": {"0":{"items":1},"360":{"items":2},"600":{"items":3},"991":{"items":4},"1200":{"items":4}} }'
+          >
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/13.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/14.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/17.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/16.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/15.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/18.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/19.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+            <div>
+              <a
+                class="d-block bg-white border py-4 py-sm-5 px-2"
+                href="#"
+                style="margin-right: -0.0625rem"
+                ><img
+                  class="d-block mx-auto"
+                  src="img/shop/brands/20.png"
+                  style="width: 165px"
+                  alt="Brand"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+   
 
 {% endblock %}
