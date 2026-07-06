@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vérifiez votre adresse email{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card border-0 shadow-lg rounded-4">
+
+                <div class="card-body p-5 text-center">
+
+                    <div class="mb-4">
+                        <div class="d-inline-flex justify-content-center align-items-center rounded-circle bg-primary bg-opacity-10"
+                             style="width:90px;height:90px;">
+                            <i class="bi bi-envelope-check-fill text-primary fs-1"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="fw-bold mb-3">
+                        Vérifiez votre adresse email
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        Votre compte a été créé avec succès.
+                    </p>
+
+                    <p class="mb-4">
+                        Nous avons envoyé un email de confirmation à :
+                    </p>
+
+                    <div class="alert alert-light border fw-semibold fs-5">
+                        {{ email }}
+                    </div>
+
+                    <p class="text-muted">
+                        Veuillez consulter votre boîte de réception et cliquer
+                        sur le lien de confirmation afin d'activer votre compte.
+                    </p>
+
+                    <hr class="my-4">
+
+                    <p class="small text-muted mb-2">
+                        Vous ne trouvez pas l'email ?
+                    </p>
+
+                    <ul class="list-unstyled small text-muted mb-4">
+                        <li>✔ Vérifiez votre dossier Spam ou Courrier indésirable.</li>
+                        <li>✔ Attendez quelques minutes.</li>
+                        <li>✔ Assurez-vous que l'adresse email est correcte.</li>
+                    </ul>
+
+                    <a href="{{ path('app_login') }}"
+                       class="btn btn-primary btn-lg px-5">
+                        Retour à la connexion
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

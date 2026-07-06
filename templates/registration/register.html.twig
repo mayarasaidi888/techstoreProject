@@ -1,0 +1,254 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create account{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    {% for flash_error in app.flashes('verify_email_error') %}
+        <div class="alert alert-danger">
+            {{ flash_error }}
+        </div>
+    {% endfor %}
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="text-center mb-5">
+
+                <h2 class="h3 mb-2 fw-bold">
+                    Create your account
+                </h2>
+
+                <p class="text-muted">
+                    Registration takes less than a minute but gives you full control over your orders.
+                </p>
+
+            </div>
+
+            {{ form_errors(registrationForm) }}
+
+            {{ form_start(registrationForm,{
+                attr:{
+                    class:'needs-validation',
+                    novalidate:'novalidate',
+                    autocomplete:'off'
+                }
+            }) }}
+
+            <div class="row gx-4 gy-4">
+
+                {# Username #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.pseudo,'Username',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    {{ form_widget(registrationForm.pseudo,{
+                        attr:{
+                            class:'form-control',
+                            placeholder:'JohnDoe'
+                        }
+                    }) }}
+
+                    {{ form_errors(registrationForm.pseudo) }}
+
+                </div>
+
+                {# Email #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.email,'E-mail Address',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    {{ form_widget(registrationForm.email,{
+                        attr:{
+                            class:'form-control',
+                            placeholder:'johndoe@example.com'
+                        }
+                    }) }}
+
+                    {{ form_errors(registrationForm.email) }}
+
+                </div>
+
+                {# Phone #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.telephone,'Phone Number',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            +216
+                        </span>
+
+                        {{ form_widget(registrationForm.telephone,{
+                            attr:{
+                                class:'form-control',
+                                placeholder:'xxxxxxxx'
+                            }
+                        }) }}
+
+                    </div>
+
+                    {{ form_errors(registrationForm.telephone) }}
+
+                </div>
+
+                {# Address #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.adresse,'Address',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    {{ form_widget(registrationForm.adresse,{
+                        attr:{
+                            class:'form-control',
+                            placeholder:'Your address'
+                        }
+                    }) }}
+
+                    {{ form_errors(registrationForm.adresse) }}
+
+                </div>
+
+                {# Password #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.plainPassword.first,'Password',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    <div class="password-toggle">
+
+                        {{ form_widget(registrationForm.plainPassword.first,{
+                            attr:{
+                                class:'form-control',
+                                placeholder:'Password'
+                            }
+                        }) }}
+
+                        <label class="password-toggle-btn">
+                            <input class="password-toggle-check" type="checkbox">
+                            <span class="password-toggle-indicator"></span>
+                        </label>
+
+                    </div>
+
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+
+                </div>
+
+                {# Confirm Password #}
+                <div class="col-sm-6">
+
+                    {{ form_label(registrationForm.plainPassword.second,'Confirm Password',{
+                        label_attr:{class:'form-label'}
+                    }) }}
+
+                    <div class="password-toggle">
+
+                        {{ form_widget(registrationForm.plainPassword.second,{
+                            attr:{
+                                class:'form-control',
+                                placeholder:'Confirm password'
+                            }
+                        }) }}
+
+                        <label class="password-toggle-btn">
+                            <input class="password-toggle-check" type="checkbox">
+                            <span class="password-toggle-indicator"></span>
+                        </label>
+
+                    </div>
+
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+
+                </div>
+
+                {# Agree terms #}
+                <div class="col-12">
+
+                    <div class="form-check">
+
+                        {{ form_widget(registrationForm.agreeTerms,{
+                            attr:{
+                                class:'form-check-input'
+                            }
+                        }) }}
+
+                        {{ form_label(registrationForm.agreeTerms,
+                            'I agree to the Terms & Conditions',{
+                                label_attr:{
+                                    class:'form-check-label'
+                                }
+                        }) }}
+
+                    </div>
+
+                    {{ form_errors(registrationForm.agreeTerms) }}
+
+                </div>
+
+                {# Message #}
+                <div class="col-12">
+
+                    <div class="alert alert-info mb-0">
+
+                        <i class="ci-mail me-2"></i>
+
+                        After registration, a verification email will be sent to your inbox.
+                        Please verify your email before accessing all features.
+
+                    </div>
+
+                </div>
+
+                {# Button #}
+                <div class="col-12 text-center mt-4">
+
+                    <button class="btn btn-primary btn-shadow px-5" type="submit">
+
+                        <i class="ci-user me-2"></i>
+
+                        Create account
+
+                    </button>
+
+                </div>
+
+                {# Login #}
+                <div class="col-12 text-center mt-2">
+
+                    <span class="text-muted">
+                        Already have an account?
+                    </span>
+
+                    <a href="{{ path('app_login') }}"
+                       class="fw-medium text-decoration-none">
+
+                        Sign in
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {{ form_end(registrationForm) }}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

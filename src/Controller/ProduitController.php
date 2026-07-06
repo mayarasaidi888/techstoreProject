@@ -11,6 +11,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+
 
 #[Route('/produit')]
 final class ProduitController extends AbstractController
@@ -26,7 +28,8 @@ final class ProduitController extends AbstractController
     #[Route('/new', name: 'app_produit_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager,FileUploader $fileUploader): Response
     {
-        $produit = new Produit();
+           
+    $produit = new Produit();
         $form = $this->createForm(ProduitType::class, $produit);
         $form->handleRequest($request);
 
@@ -59,16 +62,24 @@ final class ProduitController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_produit_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Produit $produit, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Produit $produit, EntityManagerInterface $entityManager,    FileUploader $fileUploader): Response
     {
         $form = $this->createForm(ProduitType::class, $produit);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+       if ($form->isSubmitted() && $form->isValid()) {
 
-            return $this->redirectToRoute('app_produit_index', [], Response::HTTP_SEE_OTHER);
-        }
+    $imageFile = $form->get('imageFile')->getData();
+
+    if ($imageFile) {
+        $fileName = $fileUploader->upload($imageFile);
+        $produit->setImageName($fileName);
+    }
+
+    $entityManager->flush();
+
+    return $this->redirectToRoute('app_produit_index');
+}
 
         return $this->render('produit/edit.html.twig', [
             'produit' => $produit,

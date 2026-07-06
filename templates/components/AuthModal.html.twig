@@ -1,0 +1,162 @@
+{{ form_start(this.registrationForm, {
+    attr: {
+        class: 'needs-validation tab-pane fade',
+        id: 'signup-tab',
+        autocomplete: 'off',
+        novalidate: 'novalidate'
+    }
+}) }}
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.pseudo, 'Pseudo', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    {{ form_widget(this.registrationForm.pseudo, {
+        attr: {
+            class: 'form-control',
+            placeholder: 'JohnDoe'
+        }
+    }) }}
+
+    {{ form_errors(this.registrationForm.pseudo) }}
+
+</div>
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.email, 'Email address', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    {{ form_widget(this.registrationForm.email, {
+        attr: {
+            class: 'form-control',
+            placeholder: 'johndoe@example.com'
+        }
+    }) }}
+
+    {{ form_errors(this.registrationForm.email) }}
+
+</div>
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.telephone, 'Phone number', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    {{ form_widget(this.registrationForm.telephone, {
+        attr: {
+            class: 'form-control',
+            placeholder: '+216 xx xxx xxx'
+        }
+    }) }}
+
+    {{ form_errors(this.registrationForm.telephone) }}
+
+</div>
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.adresse, 'Address', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    {{ form_widget(this.registrationForm.adresse, {
+        attr: {
+            class: 'form-control',
+            placeholder: 'Your address'
+        }
+    }) }}
+
+    {{ form_errors(this.registrationForm.adresse) }}
+
+</div>
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.plainPassword.first, 'Password', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    <div class="password-toggle">
+
+        {{ form_widget(this.registrationForm.plainPassword.first, {
+            attr: {
+                class: 'form-control',
+                placeholder: 'Password'
+            }
+        }) }}
+
+        <label class="password-toggle-btn">
+
+            <input class="password-toggle-check" type="checkbox">
+
+            <span class="password-toggle-indicator"></span>
+
+        </label>
+
+    </div>
+
+    {{ form_errors(this.registrationForm.plainPassword.first) }}
+
+</div>
+
+<div class="mb-3">
+
+    {{ form_label(this.registrationForm.plainPassword.second, 'Confirm password', {
+        label_attr: {class: 'form-label'}
+    }) }}
+
+    <div class="password-toggle">
+
+        {{ form_widget(this.registrationForm.plainPassword.second, {
+            attr: {
+                class: 'form-control',
+                placeholder: 'Confirm password'
+            }
+        }) }}
+
+        <label class="password-toggle-btn">
+
+            <input class="password-toggle-check" type="checkbox">
+
+            <span class="password-toggle-indicator"></span>
+
+        </label>
+
+    </div>
+
+    {{ form_errors(this.registrationForm.plainPassword.second) }}
+
+</div>
+
+<div class="mb-3">
+
+    <div class="form-check">
+
+        {{ form_widget(this.registrationForm.agreeTerms, {
+            attr: {
+                class: 'form-check-input'
+            }
+        }) }}
+
+        {{ form_label(this.registrationForm.agreeTerms, 'I agree to the terms', {
+            label_attr: {
+                class: 'form-check-label'
+            }
+        }) }}
+
+    </div>
+
+    {{ form_errors(this.registrationForm.agreeTerms) }}
+
+</div>
+
+<button class="btn btn-primary btn-shadow d-block w-100" type="submit">
+    Sign up
+</button>
+
+{{ form_end(this.registrationForm) }}
